@@ -9,12 +9,13 @@ from comun import RAIZ, cabecera, capitulos, config
 
 cfg = config()
 book = cfg["book"]
-blk = re.compile(r"^```\{webr\}\n(.*?)^```", re.S | re.M)
+blk = re.compile(r"^```\{(?:webr|r|\.r \.huecos[^}]*)\}\n(.*?)^```", re.S | re.M)
 head = re.compile(r"^(#{2,3}) (.+)$", re.M)
 (RAIZ / "plantillas").mkdir(exist_ok=True)
 for qmd in capitulos(incluir_apendices=False):
     txt = (RAIZ / qmd).read_text(encoding="utf-8")
-    if "```{webr}" not in txt:
+    txt = re.sub(r"::: \{\.webex-solution.*?\n:::\n", "", txt, flags=re.S)
+    if not blk.search(txt):
         continue
     titulo, _ = cabecera(qmd)
     titulo = re.sub(r"\s*\{[^}]*\}", "", titulo)
@@ -50,9 +51,9 @@ for qmd in capitulos(incluir_apendices=False):
         code = re.sub(r'^source\("datos/[^"]+\.R"\)\n?', "", code, flags=re.M) if cfg.get("paquete") else code
         if "check: true" in o or not code.strip():
             continue
-        if "setup: true" in o:
+        if "setup: true" in o or "include: false" in o:
             out += ["# (preparación del ejercicio)", code, ""]
-        elif "exercise:" in o:
+        elif "exercise:" in o or "______" in code:
             out += ["# EJERCICIO: completa los huecos ______", code, ""]
         else:
             out += [code, ""]

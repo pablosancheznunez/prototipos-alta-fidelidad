@@ -3,6 +3,7 @@ project:
   output-dir: _book
   resources:
     - laboratorio.js
+    - paleta-accesible.js
     - fuentes
     - datos
     - webr
@@ -13,6 +14,9 @@ project:
     - sw.js
 
 book:
+  repo-url: https://github.com/pablosancheznunez/prototipos-alta-fidelidad
+  repo-branch: main
+  repo-actions: [edit, issue, source]
   title: "Diseño e interacción en prototipos de alta fidelidad"
   subtitle: "Guía interactiva para el Máster Universitario en Experiencia de Usuario y Análisis de Información Digital"
   author:
@@ -37,7 +41,7 @@ book:
             href: pdf/prototipos-alta-fidelidad.epub
   page-footer:
     left: "© 2026 [Pablo Sánchez-Núñez](https://pablosancheznunez.com) · [ORCID 0000-0001-7845-9506](https://orcid.org/0000-0001-7845-9506) · Texto bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es)"
-    right: "Universidad Carlos III de Madrid · Hecho con [Quarto](https://quarto.org) y [webR](https://docs.r-wasm.org/webr/latest/)"
+    right: "Universidad Carlos III de Madrid · Hecho con [Quarto](https://quarto.org) y [R](https://www.r-project.org)"
   chapters:
     - index.qmd
     - 00-r-en-el-libro.qmd
@@ -68,6 +72,7 @@ crossref:
   chapters: false
 
 filters:
+  - ficha.lua
   - webex
   - interactivos
   - glosario.lua
@@ -77,7 +82,7 @@ csl: apa.csl
 link-citations: true
 citations-hover: true
 format:
-  live-html:
+  html:
     theme:
       light: [cosmo, estilos.scss]
       dark: [darkly, estilos-oscuro.scss]
@@ -95,12 +100,7 @@ format:
     include-in-header:
       - laboratorio.html
     include-after-body:
+      - interfaz.html
       - accesibilidad.html
       - progreso.html
 
-webr:
-  engine-url: webr/
-  repos:
-    - webr-repo
-  resources:
-    - datos

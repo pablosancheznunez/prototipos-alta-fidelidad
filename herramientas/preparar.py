@@ -16,7 +16,7 @@ sw = sw.replace("__VERSION__", version()).replace("__SLUG__", cfg["slug"])
 sw = sw.replace("__PAGINAS__", json.dumps(paginas, ensure_ascii=False))
 (RAIZ / "sw.js").write_text(sw, encoding="utf-8")
 
-con_r = [c for c in capitulos() if "```{webr}" in (RAIZ / c).read_text(encoding="utf-8") and "#| exercise:" in (RAIZ / c).read_text(encoding="utf-8")]
+con_r = [c for c in capitulos() if ".huecos" in (RAIZ / c).read_text(encoding="utf-8")]
 html = [c.replace(".qmd", ".html") for c in capitulos()]
 ci = (RAIZ / "herramientas" / "comprobar.plantilla.yml").read_text(encoding="utf-8")
 ci = ci.replace("__EJERCICIOS__", " ".join(con_r) or "index.qmd")

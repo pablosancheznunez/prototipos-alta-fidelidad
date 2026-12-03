@@ -101,7 +101,7 @@
       <text><![CDATA[<p>Los ejercicios de este libro necesitan instalar R en el ordenador. ____</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[R se ejecuta en el navegador mediante webR; instalarlo solo hace falta para trabajar fuera del libro.]]></text>
+      <text><![CDATA[Los resultados del libro se calculan con R al publicarlo; para cambiar el código y probar, usa el script descargable del tema.]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.3333333</penalty>

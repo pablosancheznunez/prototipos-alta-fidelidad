@@ -43,7 +43,7 @@ Las actividades están escritas en Markdown con la extensión `interactivos` (`_
 ## Funciones del libro
 
 - **Progreso del estudiante**: cada capítulo muestra los ejercicios resueltos y las preguntas acertadas; la presentación resume todos. Se guarda solo en el navegador del estudiante (`localStorage`): el profesorado no lo ve. Sirve para la autorregulación, no para evaluar.
-- **Uso sin conexión**: un *service worker* (`sw.js`) guarda las páginas, webR y sus paquetes tras la primera visita.
+- **Uso sin conexión**: un *service worker* (`sw.js`) guarda las páginas tras la primera visita. El libro no carga ningún motor de R en el navegador: las páginas pesan poco y funcionan sin conexión.
 - **Modo claro y oscuro**, con auditoría de accesibilidad (WCAG 2.1 AA) en los dos.
 - **PDF y EPUB** generados con `python3 herramientas/pdf.py`.
 
@@ -64,3 +64,7 @@ python3 herramientas/diapositivas.py    # diapositivas de clase
 El flujo `.github/workflows/comprobar.yml` renderiza el libro y comprueba en un navegador real todos los ejercicios, las preguntas y la accesibilidad en modo claro y oscuro. Al publicar una versión nueva, actualiza `version` en `CITATION.cff` y vuelve a ejecutar `preparar.py` para que los navegadores renueven su copia.
 
 Los datos de todos los ejercicios son **simulados**; no hay datos de personas reales.
+
+## Editar y ampliar el libro
+
+Cada página tiene el enlace **Editar esta página** (columna derecha): abre el capítulo en GitHub, donde puedes cambiarlo y guardarlo. La web se actualiza sola en unos 30 minutos. La guía [Cómo editar y ampliar el libro](https://github.com/pablosancheznunez/prototipos-alta-fidelidad/blob/main/COMO-EDITAR.md) explica dónde está cada cosa y cómo crear actividades nuevas (ordenar, clasificar, zonas, escenarios, preguntas y ejercicios de código con huecos) copiando y adaptando ejemplos.

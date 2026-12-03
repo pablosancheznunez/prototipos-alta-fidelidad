@@ -1,5 +1,5 @@
 # Genera el libro y comprueba que todo funciona en un navegador real:
-# ejercicios de webR, preguntas de autoevaluación y accesibilidad (WCAG 2.1 AA)
+# actividades interactivas, preguntas de autoevaluación y accesibilidad (WCAG 2.1 AA)
 # en modo claro y oscuro. Generado por herramientas/preparar.py.
 name: Comprobar el libro
 
@@ -21,6 +21,13 @@ jobs:
 
       - uses: quarto-dev/quarto-actions/setup@v2
 
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Paquetes de R
+        run: Rscript -e 'install.packages(c("knitr", "rmarkdown", "jsonlite"))'
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -37,10 +44,12 @@ jobs:
           git diff --stat
 
       - name: Renderizar el libro
+        env:
+          LANG: C.UTF-8
         run: quarto render
 
-      - name: Ejercicios de webR
-        run: python herramientas/pruebas/ejercicios.py . 60 __EJERCICIOS__
+      - name: Actividades interactivas
+        run: python herramientas/pruebas/interactivos.py _book __PAGINAS__
 
       - name: Preguntas de autoevaluación
         run: python herramientas/pruebas/autoevaluacion.py _book __PAGINAS__

@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Tema 4. La tipografía en el diseño de interfaces {#sec-tema4}
 
 ::: {.callout-note appearance="default"}
@@ -68,8 +64,7 @@ La legibilidad depende también del **contraste** con el fondo: las WCAG exigen 
 
 `escala_tipografica()` calcula los tamaños de una escala, su equivalente en rem y una altura de línea orientativa:
 
-```{webr}
-#| autorun: true
+```{r}
 source("datos/funciones_ux.R")
 escala_tipografica(base = 16, razon = 1.25, pasos = -1:5)
 ```
@@ -78,75 +73,55 @@ escala_tipografica(base = 16, razon = 1.25, pasos = -1:5)
 
 Calcula el tamaño del paso 3 de una escala de base 16 px y razón **1,333** (cuarta justa).
 
-```{webr}
-#| exercise: t4_escala
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 ```
 
-```{webr}
-#| exercise: t4_escala
+```{.r .huecos respuestas='["1.333"]'}
 e <- escala_tipografica(base = 16, razon = ______, pasos = 0:3)
 e$px[e$paso == 3]
 ```
 
-::: {.hint exercise="t4_escala"}
+::: {.callout-tip collapse="true"}
+## Pista
 Escribe la razón con punto decimal: `1.333`.
 :::
 
-::: {.solution exercise="t4_escala"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 e <- escala_tipografica(base = 16, razon = 1.333, pasos = 0:3)
 e$px[e$paso == 3]
 ```
+
 37,9 px. Con una razón mayor, la escala crece más deprisa: sirve para interfaces con mucho contraste entre titulares y texto; para interfaces densas se prefieren razones menores.
 :::
-
-```{webr}
-#| exercise: t4_escala
-#| check: true
-if (isTRUE(all.equal(as.numeric(.result), 37.9))) {
-  list(correct = TRUE, message = "Correcto: 16 × 1,333³ ≈ 37,9 px.")
-} else {
-  list(correct = FALSE, message = "Usa razon = 1.333.")
-}
-```
 
 ### Ejercicio 4.2 {.unnumbered}
 
 ¿Cuántos caracteres caben, aproximadamente, en un bloque de 720 px con letra de 18 px? `caracteres_por_linea()` supone un ancho medio de 0,5 em por carácter. ¿Está dentro del intervalo de 45 a 75?
 
-```{webr}
-#| exercise: t4_linea
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 ```
 
-```{webr}
-#| exercise: t4_linea
+```{.r .huecos respuestas='["720"]'}
 caracteres_por_linea(ancho = ______, tamano = 18)
 ```
 
-::: {.hint exercise="t4_linea"}
+::: {.callout-tip collapse="true"}
+## Pista
 El ancho del bloque es 720 px.
 :::
 
-::: {.solution exercise="t4_linea"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 caracteres_por_linea(ancho = 720, tamano = 18)
 ```
+
 80 caracteres: algo por encima del intervalo cómodo. Habría que estrechar el bloque o aumentar algo el tamaño.
 :::
-
-```{webr}
-#| exercise: t4_linea
-#| check: true
-if (identical(as.numeric(.result), 80)) {
-  list(correct = TRUE, message = "Correcto: unos 80 caracteres, algo largo.")
-} else {
-  list(correct = FALSE, message = "El ancho es 720.")
-}
-```
 
 ## Laboratorio tipográfico {#lab-t4-tipo}
 
@@ -218,7 +193,6 @@ Reglas: no más de dos pesos por pantalla; longitud de línea de 45 a 75 caracte
 ::: {.webex-solution boton="Ver solución"}
 Porque todas las cifras ocupan el mismo ancho y las horas quedan alineadas en columna, lo que facilita comparar franjas de un vistazo.
 :::
-
 
 ## Actividades
 

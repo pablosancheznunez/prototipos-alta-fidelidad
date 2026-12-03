@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Tema 5. Uso accesible del color {#sec-tema5}
 
 ::: {.callout-note appearance="default"}
@@ -76,8 +72,7 @@ Los significados del color no son universales. El rojo es peligro o error en muc
 
 ## Práctica en R: revisar una paleta
 
-```{webr}
-#| autorun: true
+```{r}
 source("datos/funciones_ux.R")
 revisar_paleta(paleta_ejemplo)[, c("nombre", "color", "contraste", "texto_normal_AA", "componente_AA")]
 ```
@@ -86,78 +81,57 @@ revisar_paleta(paleta_ejemplo)[, c("nombre", "color", "contraste", "texto_normal
 
 El azul primario `#1a73e8` cumple por muy poco el 4,5:1 sobre blanco. ¿Y su versión oscura `#174ea6` sobre el gris muy claro de fondo `#f1f3f4`? Calcula el contraste.
 
-```{webr}
-#| exercise: t5_contraste
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 ```
 
-```{webr}
-#| exercise: t5_contraste
+```{.r .huecos respuestas='["#174ea6"]'}
 contraste("______", "#f1f3f4")
 ```
 
-::: {.hint exercise="t5_contraste"}
+::: {.callout-tip collapse="true"}
+## Pista
 El color del texto es la versión oscura del primario: `#174ea6`.
 :::
 
-::: {.solution exercise="t5_contraste"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 contraste("#174ea6", "#f1f3f4")
 ```
+
 Unos 7: cumple incluso el nivel AAA para texto normal. Los fondos grises claros restan contraste, así que conviene comprobar cada combinación real, no solo sobre blanco.
 :::
-
-```{webr}
-#| exercise: t5_contraste
-#| check: true
-if (isTRUE(all.equal(as.numeric(.result), contraste("#174ea6", "#f1f3f4")))) {
-  list(correct = TRUE, message = paste0("Correcto: ", round(as.numeric(.result), 2), ":1."))
-} else {
-  list(correct = FALSE, message = "Escribe \"#174ea6\" como primer color.")
-}
-```
 
 ### Ejercicio 5.2 {.unnumbered}
 
 Simula con **protanopía** los colores de aviso (`acento`) y error de la paleta, y calcula cuánto se distinguen por luminosidad.
 
-```{webr}
-#| exercise: t5_cvd
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 ```
 
-```{webr}
-#| exercise: t5_cvd
+```{.r .huecos respuestas='["protan"]'}
 d <- simular_daltonismo(paleta_ejemplo[c("acento", "error")], tipo = "______")
 d
 distinguibles(d[1], d[2])
 ```
 
-::: {.hint exercise="t5_cvd"}
+::: {.callout-tip collapse="true"}
+## Pista
 El tipo para la protanopía es «protan».
 :::
 
-::: {.solution exercise="t5_cvd"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 d <- simular_daltonismo(paleta_ejemplo[c("acento", "error")], tipo = "protan")
 d
 distinguibles(d[1], d[2])
 ```
+
 Unos 2,6: con protanopía, el rojo de error se oscurece y el naranja del acento se vuelve amarillo, así que se distinguen por luminosidad, aunque sin llegar al 3:1 que se pide a los componentes. El problema grave de esta paleta está entre el error y el éxito, que quedan casi iguales (Tema 12 del libro de baja fidelidad).
 :::
-
-```{webr}
-#| exercise: t5_cvd
-#| check: true
-d <- simular_daltonismo(paleta_ejemplo[c("acento", "error")], "protan")
-if (isTRUE(all.equal(unname(as.numeric(.result)), unname(distinguibles(d[1], d[2]))))) {
-  list(correct = TRUE, message = paste0("Correcto: ", round(as.numeric(.result), 2), ", se distinguen, aunque por debajo de 3:1."))
-} else {
-  list(correct = FALSE, message = "Usa tipo = \"protan\".")
-}
-```
 
 ## Laboratorio: contraste y daltonismo {#lab-t5-contraste}
 
@@ -244,6 +218,45 @@ viewof marca = colorO("Color de marca", {value: "#1c6b3a"})
 Fíjate en que la **elevación** en modo oscuro se expresa aclarando la superficie (`#1e1e1e` sobre `#121212`) y no con sombras, que apenas se ven sobre fondos oscuros.
 :::
 
+## Laboratorio: generador de paletas accesibles {#lab-t5-paleta}
+
+Los sistemas de diseño no trabajan con un color, sino con una **escala** de tonos del mismo color (50, 100… 900): los claros para fondos, los intermedios para bordes e iconos y los oscuros para texto y botones. Este laboratorio genera la escala a partir de tu color de marca. Reparte la luminosidad de forma uniforme en el espacio de color OKLCH, que se ajusta mejor a la percepción humana que el RGB. Para cada tono mide el contraste sobre blanco y sobre negro, y te dice qué tonos puedes usar para texto.
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+```{=html}
+<style>
+.pa-controles{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;margin-bottom:.8rem}
+.pa-controles label{display:flex;gap:.4rem;align-items:center;font-size:.92rem}
+.pa-controles input[type=color]{width:3rem;height:2rem;padding:0;border:1px solid var(--bs-border-color)}
+.pa-tabla-cont{overflow-x:auto}
+.pa-tabla{width:100%;font-size:.88rem;border-collapse:collapse}
+.pa-tabla caption{caption-side:top;font-size:.82rem;color:var(--bs-secondary-color)}
+.pa-tabla th,.pa-tabla td{padding:.25rem .5rem;border-bottom:1px solid var(--bs-border-color);text-align:left;white-space:nowrap}
+.pa-muestra{display:inline-block;width:4.5rem;padding:.3rem 0;text-align:center;border-radius:.3rem;font-weight:700;border:1px solid rgba(127,127,127,.4)}
+.pa-ok{color:#146c43}.pa-medio{color:#8a5a00}.pa-no{color:#b02a37}
+body.quarto-dark .pa-ok{color:#75b798} body.quarto-dark .pa-medio{color:#ffda6a} body.quarto-dark .pa-no{color:#f1aeb5}
+.pa-resumen{margin:.8rem 0;font-size:.92rem}
+.pa-export [role=tablist]{display:flex;gap:.3rem;margin-bottom:.3rem}
+.pa-export [role=tab]{font-size:.85rem;padding:.2rem .6rem;border:1px solid var(--bs-border-color);border-radius:.3rem;background:transparent;color:inherit}
+.pa-export [role=tab][aria-selected=true]{background:var(--bs-primary);color:#fff;border-color:var(--bs-primary)}
+.pa-codigo{max-height:14rem;overflow:auto;font-size:.82rem}
+</style>
+<div id="paleta-accesible"></div>
+<script src="paleta-accesible.js"></script>
+```
+:::
+
+::: {.callout-tip}
+## Cómo usar la escala en tu proyecto
+1. Copia las **variables CSS** en tu hoja de estilos o los **tokens JSON** en el plugin de *tokens* de Figma (formato W3C Design Tokens).
+2. Usa los tonos 50-200 para fondos, 300-400 para bordes y estados desactivados, 500-600 para iconos y botones, y 700-900 para texto.
+3. Comprueba los pares concretos de tu interfaz con el laboratorio de contraste: la tabla mide cada tono sobre blanco y negro puros, no sobre tus fondos.
+:::
+
 ## Caso práctico resuelto
 
 ::: {.callout-note appearance="simple" icon="false"}
@@ -270,7 +283,6 @@ Solución: oscurecer el verde hasta superar 4,5:1 con texto blanco, o usar texto
 ::: {.webex-solution boton="Ver solución"}
 Combinar color con texto («Libre», «Pocas horas», «Ocupada»), iconos distintos y, si se usan barras, patrones o rellenos diferentes. Comprobarlo convirtiendo la pantalla a grises.
 :::
-
 
 ## Actividades
 

@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Las funciones del libro {#sec-uxlearn}
 
 El fichero **`funciones_ux.R`** reúne las funciones y los datos simulados de este libro y del de la asignatura anterior, *Esquemas de página y prototipos de baja fidelidad*. Sirve para **comprobar y medir** lo que se diseña: no sustituye a las herramientas de diseño.
@@ -47,7 +43,7 @@ revisar_paleta(paleta_ejemplo)
 
 Prueba aquí cualquier función:
 
-```{webr}
+```{r}
 source("datos/funciones_ux.R")
 revisar_paleta(c(marca = "#000e78", aviso = "#c2410c", gris = "#6b7280"))
 ```

@@ -29,6 +29,11 @@
         if (d.attr && d.attr.exercise && !d.attr.setup && !d.attr.check) m[s.type.replace('-contents', '')] = d.attr.exercise;
       } catch (e) {}
     });
+    // Ejercicios de huecos en el código (sin webR)
+    document.querySelectorAll('.huecos').forEach(function (h, i) {
+      if (!h.id) h.id = 'huecos-' + (i + 1);
+      m[h.id] = h.id;
+    });
     return m;
   }
   function preguntas() {
@@ -87,6 +92,18 @@
         d[pagina] = r; guardar(d); pintar(caja, nombres.length, lista.length, nIa);
       }
     }
+
+    // Ejercicios de huecos: resueltos cuando todas sus casillas están bien
+    var revisarHuecos = function (e) {
+      var h = e.target.closest && e.target.closest('.huecos');
+      if (!h) return;
+      setTimeout(function () {
+        var c = h.querySelectorAll('input');
+        if (c.length && Array.prototype.every.call(c, function (x) { return x.classList.contains('webex-correct'); })) anotar('ej', h.id);
+      }, 0);
+    };
+    document.addEventListener('keyup', revisarHuecos);
+    document.addEventListener('change', revisarHuecos);
 
     // Ejercicios de webR: un aviso verde de quarto-live dentro de la celda del ejercicio
     new MutationObserver(function () {
@@ -149,8 +166,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
 
-/* Uso sin conexión: un service worker guarda el libro, webR y sus paquetes
-   la primera vez que se visitan. */
+/* Uso sin conexión: un service worker guarda el libro la primera vez que se visita. */
 (function () {
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', function () {

@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Tema 7. Composición y proporción en pantalla {#sec-tema7}
 
 ::: {.callout-note appearance="default"}
@@ -63,8 +59,7 @@ Las WCAG exigen que el contenido se pueda ver sin desplazamiento horizontal a un
 
 ## Práctica en R: medidas de la composición
 
-```{webr}
-#| autorun: true
+```{r}
 source("datos/funciones_ux.R")
 attr(rejilla(1440, 12, 24, 80), "ancho_columna")
 ancho_bloque(8, 1440, 12, 24, 80)   # módulo principal
@@ -75,37 +70,27 @@ ancho_bloque(4, 1440, 12, 24, 80)   # lateral
 
 En tableta (1024 px, 8 columnas, medianil de 24 px y margen de 32 px), ¿cuánto mide un módulo que ocupa **todas** las columnas?
 
-```{webr}
-#| exercise: t7_tableta
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 ```
 
-```{webr}
-#| exercise: t7_tableta
+```{.r .huecos respuestas='["8"]'}
 ancho_bloque(n = ______, ancho = 1024, columnas = 8, medianil = 24, margen = 32)
 ```
 
-::: {.hint exercise="t7_tableta"}
+::: {.callout-tip collapse="true"}
+## Pista
 Ocupa todas las columnas de la rejilla de tableta: 8.
 :::
 
-::: {.solution exercise="t7_tableta"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 ancho_bloque(n = 8, ancho = 1024, columnas = 8, medianil = 24, margen = 32)
 ```
+
 960 px: el ancho total menos los dos márgenes (1024 − 64).
 :::
-
-```{webr}
-#| exercise: t7_tableta
-#| check: true
-if (isTRUE(all.equal(as.numeric(.result), 960))) {
-  list(correct = TRUE, message = "Correcto: 960 px, el ancho menos los márgenes.")
-} else {
-  list(correct = FALSE, message = "El módulo ocupa las 8 columnas.")
-}
-```
 
 ![Cuatro principios de la Gestalt que se usan a diario en composición.](figuras/t7_gestalt.svg){#fig-t7-gestalt fig-alt="Cuatro paneles. Proximidad: puntos separados en dos bloques que se ven como dos columnas. Semejanza: filas alternas de puntos naranjas y azules que se ven como filas. Cierre: un círculo con un hueco que se percibe completo. Continuidad: dos curvas que se cruzan y se ven como dos líneas."}
 
@@ -196,7 +181,6 @@ Proximidad (y región común si se encierran en un contenedor).
 ::: {.webex-solution boton="Ver solución"}
 Por ejemplo: foto en 7 columnas a la izquierda, información y reserva en 5 columnas a la derecha, con la disponibilidad junto al botón. La jerarquía debe ser la misma que en móvil.
 :::
-
 
 ## Actividades
 
